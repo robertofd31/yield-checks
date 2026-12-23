@@ -69,6 +69,8 @@ What the first two runs show:
 - **Two pinned ids are no longer served by DeFiLlama** (`yousd-yield-optimizer`, `nusd-neutrl`).
 - **Three gaps have no verified cause yet:** sUSDai, apyUSD and srUSDe. In all three DeFiLlama publishes less than the share price realized. The reports show the numbers. They do not claim an error.
 
+Follow-up on 2026-12-23: Pharos now reads the sGHO vault instead of that pin ([case 9](CASES.md)). sUSDai and srUSDe now match. The apyUSD gap is still open: the share price realizes about 7% more than DeFiLlama publishes.
+
 ## Limits
 
 - ERC-4626 vaults on EVM chains only. Fund tokens, rebasing tokens, lending markets and non-EVM chains are reported as not checkable.

@@ -98,6 +98,8 @@ const SEL = {
   managementFee: "0xa6f7f5d6", // managementFee()             Morpho Vault V2, WAD per second
 };
 
+const MULTICALL3 = "0xcA11bde05977b3631167028862bE2a173976CA11"; // same address on every chain
+
 // Hand-verified overrides. Empty on purpose: every pool below is resolved from
 // DeFiLlama's own pool key or from the Pharos coin file. Add an entry only with
 // a comment saying how it was verified.
@@ -235,6 +237,13 @@ class Chain {
       for (let attempt = 0; attempt < 3 && !ok; attempt++) {
         try {
           await this.raw(url, "eth_getBalance", ["0x000000000000000000000000000000000000dEaD", "0x" + probeBlock.n.toString(16)]);
+          // Some nodes ignore the block and answer an old call with today's state.
+          // Multicall3.getCurrentBlockTimestamp() exposes them; "0x" means no Multicall3 there.
+          const seen = await this.raw(url, "eth_call", [{ to: MULTICALL3, data: "0x0f28c97d" }, "0x" + probeBlock.n.toString(16)]);
+          if (seen && seen !== "0x" && Math.abs(parseInt(seen, 16) - probeBlock.t) > 5) {
+            reason = "answers old calls with the latest state";
+            break;
+          }
           ok = true;
         } catch (error) {
           reason = error.message.slice(0, 120);
