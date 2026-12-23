@@ -14,7 +14,7 @@ An entry is added only after the project has been told. Last updated 2026-12-23.
 | 6 | Beefy | A Curve vault showed 17.6% while earning 3.5% | Open |
 | 7 | Beefy | A retired vault still returned a 1,012% APY | Open |
 | 8 | Pharos | My own wrong claim about a fee, and its correction | Closed |
-| 9 | Pharos | sGHO's source TVL showed $7.8M instead of $204M | Fixed in 13 h |
+| 9 | Pharos | sGHO's source TVL showed $7.8M instead of $204M | Fixed in 12 h |
 
 ## 1. DefiLlama: Maple's Syrup pools showed 2.4× the money lenders had deposited
 
