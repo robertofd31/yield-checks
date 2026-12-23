@@ -4,7 +4,7 @@ Published DeFi numbers, checked against the chain.
 
 This repository holds three things:
 
-- **[Cases](CASES.md):** errors I reported to data projects, with the evidence and the outcome. 8 so far, 3 fixed by the maintainers.
+- **[Cases](CASES.md):** errors I reported to data projects, with the evidence and the outcome. 9 so far, 4 fixed by the maintainers.
 - **A tool:** `share-price-check.mjs`, which checks a published vault APY against what the vault's share price actually did.
 - **[Reports](reports/):** dated runs of the tool, listing every pool checked.
 

@@ -2,7 +2,7 @@
 
 Each entry is a published number that disagreed with its on-chain source, what the chain said, and what happened after I reported it. Every case links to the public issue or pull request, so the evidence can be read where it was reviewed.
 
-An entry is added only after the project has been told. Last updated 2026-11-25.
+An entry is added only after the project has been told. Last updated 2026-12-23.
 
 | # | Project | What was wrong | Status |
 |---|---|---|---|
@@ -14,6 +14,7 @@ An entry is added only after the project has been told. Last updated 2026-11-25.
 | 6 | Beefy | A Curve vault showed 17.6% while earning 3.5% | Open |
 | 7 | Beefy | A retired vault still returned a 1,012% APY | Open |
 | 8 | Pharos | My own wrong claim about a fee, and its correction | Closed |
+| 9 | Pharos | sGHO's source TVL showed $7.8M instead of $204M | Fixed in 13 h |
 
 ## 1. DefiLlama: Maple's Syrup pools showed 2.4× the money lenders had deposited
 
@@ -73,6 +74,13 @@ An entry is added only after the project has been told. Last updated 2026-11-25.
 - **Correct figures:** published 4.108%, realized 4.178% for the tracked vault. For the two fee-bearing vaults Pharos tracks, DeFiLlama already publishes the net rate: gtUSDC 4.664% against 4.659%, bbqUSDC 6.457% against 6.452%.
 - **Outcome:** the maintainer found the mix-up independently, and I posted the full correction in [pharos-watch#2131](https://github.com/TokenBrice/pharos-watch/issues/2131#issuecomment-7033823303) on 20 Nov 2026. The issue is closed.
 - **What changed:** the script in this repository resolves a vault from the address in DeFiLlama's pool key and confirms `asset()` on-chain. It never resolves by symbol.
+
+## 9. Pharos: sGHO's source TVL showed $7.8M instead of $204M
+
+- **Published:** $7.77M. **On-chain:** about $203.7M.
+- **Cause:** the source was pinned to the legacy stkGHO pool, and the pinned pool took priority over the vault. The APY was not affected.
+- **Check:** `totalAssets()` on the sGHO vault, read through several RPC providers.
+- **Outcome:** reported 22 Dec 2026 in [pharos-watch#2777](https://github.com/TokenBrice/pharos-watch/issues/2777). Fixed the next day in [#2802](https://github.com/TokenBrice/pharos-watch/pull/2802) (yield methodology v8.73), which reads the vault directly. The same change corrected sfrxUSD, from $21.3M to $29.8M. I had seen that gap and wrongly dismissed it as intentional.
 
 ## Also
 
